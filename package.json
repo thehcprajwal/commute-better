@@ -1,0 +1,74 @@
+{
+  "name": "commute-better",
+  "version": "2.0.0",
+  "description": "Smart commute advisor with weather integration and intelligent transport recommendations",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run serve",
+    "build": "npm run build:frontend && npm run build:serverless",
+    "build:frontend": "cd frontend && npm run build",
+    "build:serverless": "cd serverless && sam build",
+    "test": "npm run test:backend && npm run test:shared",
+    "test:backend": "cd backend && npm test",
+    "test:shared": "cd shared && npm test",
+    "test:watch": "npm run test:backend -- --watch",
+    "lint": "npm run lint:backend && npm run lint:frontend && npm run lint:shared",
+    "lint:backend": "cd backend && npm run lint",
+    "lint:frontend": "cd frontend && npm run lint",
+    "lint:shared": "cd shared && npm run lint",
+    "lint:fix": "npm run lint:backend -- --fix && npm run lint:frontend -- --fix && npm run lint:shared -- --fix",
+    "format": "npm run format:backend && npm run format:frontend && npm run format:shared",
+    "format:backend": "cd backend && npm run format",
+    "format:frontend": "cd frontend && npm run format",
+    "format:shared": "cd shared && npm run format",
+    "start": "cd backend && npm start",
+    "deploy": "npm run deploy:serverless && npm run deploy:frontend",
+    "deploy:serverless": "./scripts/deploy-serverless.sh",
+    "deploy:frontend": "cd frontend && vercel --prod",
+    "setup": "npm run setup:shared && npm run setup:backend && npm run setup:frontend",
+    "setup:shared": "cd shared && npm install",
+    "setup:backend": "cd backend && npm install",
+    "setup:frontend": "cd frontend && npm install",
+    "clean": "npm run clean:backend && npm run clean:frontend && npm run clean:serverless",
+    "clean:backend": "cd backend && rm -rf node_modules",
+    "clean:frontend": "cd frontend && rm -rf node_modules",
+    "clean:serverless": "cd serverless && rm -rf .aws-sam",
+    "health": "curl -s http://localhost:3000/api/health | jq .",
+    "logs:lambda": "aws logs tail /aws/lambda/MorningCommuteAdvisorFunction --follow",
+    "validate": "npm run lint && npm run test && npm run build"
+  },
+  "keywords": [
+    "weather",
+    "commute",
+    "planning",
+    "notifications",
+    "smart-travel",
+    "lambda",
+    "serverless",
+    "vercel",
+    "vue",
+    "vuetify"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@aws-sdk/client-ssm": "^3.0.0",
+    "@sendgrid/mail": "^7.7.0",
+    "axios": "^1.4.0",
+    "firebase-admin": "^12.0.1",
+    "googleapis": "^118.0.0",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "vercel": "^28.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "workspaces": [
+    "frontend"
+  ]
+}
