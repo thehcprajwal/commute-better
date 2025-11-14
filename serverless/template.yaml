@@ -1,0 +1,101 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Weather-Aware Commute Advisor MVP
+
+Parameters:
+  GoogleWeatherAPIKey:
+    Type: String
+    Description: Google Weather API Key (for hourly forecast)
+  SendGridAPIKey:
+    Type: String
+    Description: SendGrid API Key (primary email provider)
+  GmailAPIClientSecret:
+    Type: String
+    Description: JSON string for Gmail API client secret (for fallback email provider)
+
+Resources:
+  MorningCommuteAdvisorFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: index.handler
+      Runtime: nodejs18.x
+      CodeUri: cron/morning-commute-advisor/
+      MemorySize: 256
+      Timeout: 60
+      Environment:
+        Variables:
+          AWS_NODEJS_CONNECTION_REUSE_ENABLED: 1
+      Events:
+        MorningSchedule:
+          Type: Schedule
+          Properties:
+            Schedule: cron(0 6 ? * * *)
+            Description: "Triggers MorningCommuteAdvisorFunction at 6:00 AM local time daily"
+            Enabled: True
+      Policies:
+        - AWSLambdaBasicExecutionRole
+        - Statement:
+            - Effect: Allow
+              Action:
+                - ssm:GetParameter
+                - ssm:GetParameters
+                - ssm:GetParametersByPath
+              Resource:
+                - !Sub "arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/WeatherAdvisor/Config/*"
+                - !Sub "arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/WeatherAdvisor/Secrets/*"
+            - Effect: Allow
+              Action:
+                - logs:CreateLogGroup
+                - logs:CreateLogStream
+                - logs:PutLogEvents
+              Resource: "*"
+
+  AfternoonCommuteAlertFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: index.handler
+      Runtime: nodejs18.x
+      CodeUri: cron/afternoon-commute-alert/
+      MemorySize: 256
+      Timeout: 60
+      Environment:
+        Variables:
+          AWS_NODEJS_CONNECTION_REUSE_ENABLED: 1
+      Events:
+        AfternoonSchedule:
+          Type: Schedule
+          Properties:
+            Schedule: cron(0 14 ? * * *)
+            Description: "Triggers AfternoonCommuteAlertFunction at 2:00 PM local time daily"
+            Enabled: True
+      Policies:
+        - AWSLambdaBasicExecutionRole
+        - Statement:
+            - Effect: Allow
+              Action:
+                - ssm:GetParameter
+                - ssm:GetParameters
+                - ssm:GetParametersByPath
+              Resource:
+                - !Sub "arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/WeatherAdvisor/Config/*"
+                - !Sub "arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/WeatherAdvisor/Secrets/*"
+            - Effect: Allow
+              Action:
+                - logs:CreateLogGroup
+                - logs:CreateLogStream
+                - logs:PutLogEvents
+              Resource: "*"
+
+Outputs:
+  MorningCommuteAdvisorLambdaFunction:
+    Description: "Morning Commute Advisor Lambda Function ARN"
+    Value: !GetAtt MorningCommuteAdvisorFunction.Arn
+  MorningCommuteAdvisorLambdaFunctionIamRole:
+    Description: "Morning Commute Advisor Lambda Function IAM Role ARN"
+    Value: !GetAtt MorningCommuteAdvisorFunctionRole.Arn
+  AfternoonCommuteAlertLambdaFunction:
+    Description: "Afternoon Commute Alert Lambda Function ARN"
+    Value: !GetAtt AfternoonCommuteAlertFunction.Arn
+  AfternoonCommuteAlertLambdaFunctionIamRole:
+    Description: "Afternoon Commute Alert Lambda Function IAM Role ARN"
+    Value: !GetAtt AfternoonCommuteAlertFunctionRole.Arn
