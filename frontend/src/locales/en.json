@@ -1,0 +1,158 @@
+{
+  "brand": {
+    "name": "Commute Better"
+  },
+  "nav": {
+    "contactLabel": "Contact us"
+  },
+  "hero": {
+    "headline": "Weather alerts that actually matter for your commute",
+    "subheadline": "Get weather forecasts for your route and receive email alerts about conditions that might affect your commute. Simple, focused, and designed to help you plan better.",
+    "form": {
+      "home": {
+        "label": "Home location",
+        "placeholder": "123 Main St, City, State"
+      },
+      "work": {
+        "label": "Work location",
+        "placeholder": "456 Office Blvd, City, State"
+      },
+      "departure": {
+        "label": "Departure time"
+      },
+      "transport": {
+        "label": "Transport mode",
+        "items": {
+          "driving": "Driving 🚗",
+          "transit": "Public Transit 🚌",
+          "walking": "Walking 🚶",
+          "cycling": "Cycling 🚴"
+        }
+      },
+      "primaryCta": "START COMMUTE ALERTS",
+      "secondaryCta": "PREVIEW A FORECAST EMAIL"
+    },
+    "footnote": "No spam. Morning and afternoon forecasts on weekdays only."
+  },
+  "sidebar": {
+    "title": "What you get",
+    "items": {
+      "email": {
+        "title": "Email alerts",
+        "subtitle": "Weather notifications sent to your inbox"
+      },
+      "forecast": {
+        "title": "Weather forecasts",
+        "subtitle": "Accurate weather data for your commute"
+      },
+      "route": {
+        "title": "Route-specific alerts",
+        "subtitle": "Weather info for your home and work"
+      }
+    },
+    "alert": {
+      "title": "Ready to use:",
+      "body": "Start receiving weather alerts for your commute today."
+    }
+  },
+  "features": {
+    "title": "How it works",
+    "subtitle": "Three simple steps to better commute planning",
+    "cards": {
+      "locations": {
+        "title": "Set your locations",
+        "description": "Enter your home and work addresses"
+      },
+      "forecasts": {
+        "title": "Get forecasts",
+        "description": "Receive weather forecasts for your commute times"
+      },
+      "plan": {
+        "title": "Plan better",
+        "description": "Make informed decisions about your commute"
+      }
+    }
+  },
+  "benefits": {
+    "title": "Why Commute Better",
+    "subtitle": "Simple, focused, and designed for your commute",
+    "items": {
+      "noSpam": {
+        "title": "No Spam",
+        "description": "Only weekday morning and afternoon forecasts. Nothing more."
+      },
+      "fast": {
+        "title": "Fast & Simple",
+        "description": "Set up in seconds. Get alerts in your inbox immediately."
+      }
+    }
+  },
+  "emailPreview": {
+    "title": "Your forecast email",
+    "subtitle": "This is what you'll receive in your inbox each morning and afternoon",
+    "cardTitle": "Email Preview",
+    "tabs": {
+      "morning": "MORNING",
+      "afternoon": "AFTERNOON"
+    },
+    "meta": {
+      "from": "From:",
+      "subject": "Subject:"
+    },
+    "subject": {
+      "morning": "🌤️ Morning Commute Advisory",
+      "afternoon": "🌦️ Afternoon Weather Alert"
+    },
+    "alert": {
+      "morning": {
+        "title": "Clear commute ahead!",
+        "body": "Perfect weather, 72°F. Normal travel time expected."
+      },
+      "afternoon": {
+        "title": "Weather alert for your route",
+        "body": "Rain possible around 5 PM. Consider leaving 10 minutes early."
+      }
+    },
+    "table": {
+      "title": "Route conditions",
+      "headers": {
+        "location": "Location",
+        "time": "Time",
+        "weather": "Weather"
+      },
+      "rows": {
+        "home": {
+          "label": "Home",
+          "time": "8:00 AM",
+          "conditions": "72°F, Clear"
+        },
+        "midpoint": {
+          "label": "Midpoint",
+          "time": "8:15 AM",
+          "conditions": "71°F, Sunny"
+        },
+        "work": {
+          "label": "Work",
+          "time": "8:30 AM",
+          "conditions": "70°F, Clear"
+        }
+      }
+    },
+    "summary": {
+      "departureLabel": "Recommended departure:",
+      "departureValue": "7:45 AM",
+      "travelTimeLabel": "Estimated travel time:",
+      "travelTimeValue": "30 minutes",
+      "cta": "View Full Forecast"
+    }
+  },
+  "footer": {
+    "tagline": "Smart commute planning for everyone",
+    "privacy": "Privacy Policy",
+    "help": "Help"
+  },
+  "notifications": {
+    "success": "Thank you for subscribing! This is a demo - the API integration is pending.",
+    "error": "An error occurred. Please try again."
+  }
+}

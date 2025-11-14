@@ -1,0 +1,26 @@
+{
+  "name": "commute-better-frontend",
+  "version": "1.0.0",
+  "description": "Frontend for WeatherWise commute planning application",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview",
+    "setup": "cp .env.example .env 2>/dev/null || echo '.env already exists'",
+    "test": "./test-frontend.sh"
+  },
+  "dependencies": {
+    "@googlemaps/extended-component-library": "^0.6.14",
+    "@googlemaps/js-api-loader": "^2.0.2",
+    "@mdi/font": "^7.4.47",
+    "vue": "^3.5.24",
+    "vue-i18n": "^9.14.0",
+    "vuetify": "^3.10.10"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.1",
+    "vite": "^7.2.2",
+    "vite-plugin-vuetify": "^2.1.2"
+  }
+}
